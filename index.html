@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Don't Outsource Your Brain: Cognitive Fitness in the AI Era</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* Dark Slate - Base Background */
+            color: #f8fafc; /* Slate 50 - Text */
+        }
+
+        /* Chart Container Utilities */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px; /* Max width to prevent stretching on huge screens */
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px; /* Base height */
+        }
+        
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 450px; /* Taller on desktop */
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6366f1;
+            border-radius: 5px;
+        }
+
+        /* Neon Glow Effects */
+        .neon-text-blue {
+            text-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+        }
+        .neon-border-pink {
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.3);
+        }
+        
+        /* Card Hover */
+        .hover-lift {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+    <!-- 
+        Palette: "Energetic & Playful" / Neon Future
+        Background: #0f172a (Slate 900)
+        Primary: #6366f1 (Indigo 500)
+        Secondary: #ec4899 (Pink 500)
+        Accent: #22d3ee (Cyan 400)
+        Highlight: #a3e635 (Lime 400)
+    -->
+    <!-- 
+        Plan Summary:
+        1. Intro: The Elephant in the Room (Hook)
+        2. Data Overview: The Crisis (Search vs Gen AI) - HTML Comparison
+        3. Key Trends: The Science of Struggle (Desirable Difficulties) - Line Chart
+        4. In-Depth Analysis: HDD vs CPU - Radar Chart
+        5. Future Outlook: Bloom's Taxonomy Shift - Bar Chart
+        6. The Promise: 2 Sigma Problem - Area Chart
+        7. Conclusion: Scaffolding vs Crutch - HTML Visual
+        
+        Visualization Choices:
+        - Line Chart (Desirable Difficulties): Comparing retention rates over time. Goal: Change/Relationship.
+        - Radar Chart (HDD vs CPU): Comparing multi-variate skill sets. Goal: Compare.
+        - Horizontal Bar (Bloom's): Comparing hierarchy levels. Goal: Compare/Organize.
+        - Area Chart (2 Sigma): Showing distribution shift. Goal: Relationships/Distribution.
+        
+        Constraint Checks: NO SVG, NO Mermaid. All Charts via Chart.js Canvas.
+    -->
+</head>
+<body class="antialiased selection:bg-pink-500 selection:text-white">
+
+    <!-- Navigation / Progress -->
+    <nav class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-indigo-500/30">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-indigo-500 neon-text-blue">
+                Cognitive Gym
+            </h1>
+            <div class="text-xs md:text-sm text-slate-400 font-mono">
+                AI & Individual Learning
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative overflow-hidden py-20 md:py-32 text-center container mx-auto px-4">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-indigo-600/20 rounded-full blur-[100px] -z-10"></div>
+        
+        <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight text-white">
+            Don't Outsource <br>
+            <span class="bg-clip-text text-transparent bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500">Your Brain</span>
+        </h1>
+        <p class="text-xl md:text-2xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
+            Are you using AI, or is AI using you? Moving from cognitive atrophy to intellectual scaffolding in the age of generative intelligence.
+        </p>
+        <div class="mt-10 flex justify-center gap-4">
+            <div class="px-6 py-3 rounded-full bg-slate-800 border border-slate-700 text-cyan-400 font-mono text-sm">
+                &#9679; 10 min read
+            </div>
+            <div class="px-6 py-3 rounded-full bg-slate-800 border border-slate-700 text-pink-400 font-mono text-sm">
+                &#9679; Interactive Data
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 space-y-24 pb-20">
+
+        <!-- Section 1: The Crisis (Search vs Gen AI) -->
+        <section id="crisis" class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <div class="inline-block px-3 py-1 bg-pink-500/10 border border-pink-500/50 rounded text-pink-400 text-xs font-bold uppercase tracking-wider">
+                    The Context
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-white">The Trap of Convenience</h2>
+                <p class="text-slate-300 text-lg leading-relaxed">
+                    We are witnessing a fundamental shift in how we access information. In the Google era, the friction of "searching" forced us to synthesize. In the AI era, the friction is gone. 
+                    <strong class="text-cyan-400">When the process is removed, the learning often vanishes with it.</strong>
+                </p>
+                <div class="p-6 bg-slate-800 rounded-xl border-l-4 border-indigo-500 shadow-lg">
+                    <p class="italic text-slate-400">"If you outsource the struggle, you outsource the growth. We are risking a collective cognitive atrophy."</p>
+                </div>
+            </div>
+
+            <!-- HTML Visualization: Comparison Cards -->
+            <div class="grid grid-cols-1 gap-6">
+                <!-- Old Way -->
+                <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700 hover-lift group">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold text-slate-400 group-hover:text-white transition-colors">The Librarian (Search)</h3>
+                        <span class="text-2xl text-slate-500">&#128218;</span> <!-- Books -->
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-400 font-mono">
+                        <li class="flex items-center"><span class="mr-2 text-green-500">&rarr;</span> Inputs: Keywords</li>
+                        <li class="flex items-center"><span class="mr-2 text-yellow-500">&rarr;</span> Process: Retrieval (Links)</li>
+                        <li class="flex items-center"><span class="mr-2 text-red-500">&rarr;</span> Burden: <span class="text-white font-bold ml-1">User Synthesizes</span></li>
+                    </ul>
+                </div>
+
+                <!-- New Way -->
+                <div class="bg-gradient-to-br from-indigo-900/40 to-slate-800 p-6 rounded-xl border border-indigo-500/30 hover-lift shadow-lg shadow-indigo-500/10">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold text-cyan-400">The Scholar (Gen AI)</h3>
+                        <span class="text-2xl text-cyan-400">&#129302;</span> <!-- Robot -->
+                    </div>
+                    <ul class="space-y-2 text-sm text-indigo-200 font-mono">
+                        <li class="flex items-center"><span class="mr-2 text-green-400">&rarr;</span> Inputs: Prompts</li>
+                        <li class="flex items-center"><span class="mr-2 text-yellow-400">&rarr;</span> Process: Prediction & Generation</li>
+                        <li class="flex items-center"><span class="mr-2 text-cyan-400">&rarr;</span> Burden: <span class="text-white font-bold ml-1">AI Synthesizes</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: The Science (Desirable Difficulties) -->
+        <section id="science" class="space-y-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <div class="inline-block px-3 py-1 bg-cyan-500/10 border border-cyan-500/50 rounded text-cyan-400 text-xs font-bold uppercase tracking-wider">
+                    Cognitive Science
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-white">No Struggle, No Learning</h2>
+                <p class="text-slate-300 text-lg">
+                    Robert Bjork's concept of <strong>"Desirable Difficulties"</strong> proves that easy learning is often transient. 
+                    The chart below visualizes the "Forgetting Curve." Notice how the "Frictionless AI" approach leads to rapid decay, 
+                    while the "Active Struggle" (using AI to challenge, not answer) maintains long-term retention.
+                </p>
+            </div>
+
+            <div class="w-full bg-slate-800 rounded-2xl p-4 md:p-8 border border-slate-700 shadow-2xl neon-border-pink">
+                <div class="chart-container">
+                    <canvas id="retentionChart"></canvas>
+                </div>
+                <p class="text-center text-xs text-slate-500 mt-4 font-mono">Hypothetical projection based on Ebbinghaus Forgetting Curve & Bjork's principles</p>
+            </div>
+        </section>
+
+        <!-- Section 3: The Shift (HDD vs CPU) -->
+        <section id="paradigm-shift" class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="order-2 lg:order-1 w-full bg-slate-800 rounded-2xl p-4 border border-slate-700">
+                <div class="chart-container" style="height: 400px; max-width: 500px;">
+                    <canvas id="skillRadar"></canvas>
+                </div>
+            </div>
+
+            <div class="order-1 lg:order-2 space-y-6">
+                <div class="inline-block px-3 py-1 bg-indigo-500/10 border border-indigo-500/50 rounded text-indigo-400 text-xs font-bold uppercase tracking-wider">
+                    The Goal
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-white">Upgrade Your Processor, Not Your Storage</h2>
+                <p class="text-slate-300 text-lg leading-relaxed">
+                    Historically, education rewarded those who could act as the best <strong>Hard Drives (HDD)</strong>—storing facts. 
+                    Today, AI is the ultimate storage device. We must transform our brains into <strong>Processors (CPUs)</strong>.
+                </p>
+                <p class="text-slate-300">
+                    The Radar Chart illustrates this necessary evolution. The "Old Learner" excels in rote memory. 
+                    The "New Learner" sacrifices memory for <span class="text-cyan-400 font-bold">Logic Synthesis</span>, 
+                    <span class="text-pink-400 font-bold">Question Formulation</span>, and <span class="text-indigo-400 font-bold">Verification</span>.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 4: The Strategy (Bloom's Taxonomy) -->
+        <section id="strategy" class="space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="md:col-span-1 space-y-6">
+                    <h2 class="text-3xl font-bold text-white">Moving Up the Pyramid</h2>
+                    <p class="text-slate-300">
+                        We must abandon the bottom of Bloom's Taxonomy. AI has conquered "Remembering" and "Understanding."
+                    </p>
+                    <p class="text-slate-300">
+                        <strong>The Strategy:</strong> Use AI to automate the base, so you can spend 100% of your energy on the peak: 
+                        <span class="border-b-2 border-pink-500 text-white">Evaluating</span> and <span class="border-b-2 border-indigo-500 text-white">Creating</span>.
+                        Don't ask AI for the answer; ask it to critique your logic.
+                    </p>
+                </div>
+                <div class="md:col-span-2 bg-slate-800 rounded-2xl p-4 md:p-8 border border-slate-700">
+                    <div class="chart-container">
+                        <canvas id="bloomChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: The Promise (2 Sigma Problem) -->
+        <section id="promise" class="space-y-8 bg-gradient-to-b from-indigo-900/20 to-transparent rounded-3xl p-8 md:p-12 border border-indigo-500/20">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <div class="inline-block px-3 py-1 bg-lime-500/10 border border-lime-500/50 rounded text-lime-400 text-xs font-bold uppercase tracking-wider">
+                    The Opportunity
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-white">Solving the 2 Sigma Problem</h2>
+                <p class="text-slate-300 text-lg">
+                    Benjamin Bloom discovered that 1-on-1 tutoring moves the average student's performance by <strong>two standard deviations (2 Sigma)</strong>. 
+                    That means the average tutored student performs better than 98% of classroom students.
+                </p>
+                <p class="text-slate-300">
+                    We couldn't afford a Socrates for every student—until now. AI scales this "Aristocratic" education to everyone.
+                </p>
+            </div>
+
+            <div class="w-full relative">
+                <div class="chart-container">
+                    <canvas id="sigmaChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion: Call to Action -->
+        <section id="conclusion" class="py-12 text-center space-y-8">
+            <h2 class="text-4xl font-bold text-white">Choose Your Tool</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Crutch -->
+                <div class="group bg-slate-800 p-8 rounded-2xl border border-red-500/30 hover:bg-red-900/10 transition-colors">
+                    <div class="text-6xl mb-4 grayscale group-hover:grayscale-0 transition-all">&#129469;&#8205;&#129455;</div> <!-- Crutch/Walking Cane emoji approximation -->
+                    <h3 class="text-2xl font-bold text-red-400 mb-2">The Crutch</h3>
+                    <p class="text-slate-400">Used to avoid effort. Makes you weaker over time. Removes the scaffolding, you fall.</p>
+                </div>
+                
+                <!-- Scaffolding -->
+                <div class="group bg-slate-800 p-8 rounded-2xl border border-lime-500/30 hover:bg-lime-900/10 transition-colors">
+                    <div class="text-6xl mb-4 grayscale group-hover:grayscale-0 transition-all">&#127959;</div> <!-- Construction -->
+                    <h3 class="text-2xl font-bold text-lime-400 mb-2">The Scaffolding</h3>
+                    <p class="text-slate-400">Used to build higher. Supports you while you grow. Eventually removed, leaving you standing tall.</p>
+                </div>
+            </div>
+            
+            <div class="mt-12 p-8 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl shadow-2xl hover:scale-[1.01] transition-transform cursor-default">
+                <h3 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-4">Build Your Own Skyscraper</h3>
+                <p class="text-indigo-100 text-xl font-medium">Don't outsource your brain. Train it.</p>
+            </div>
+        </section>
+        
+        <footer class="text-center text-slate-500 py-8 text-sm font-mono border-t border-slate-800">
+            <p>Generated based on "Don't Outsource Your Brain" Presentation Script</p>
+        </footer>
+
+    </main>
+
+    <!-- Chart.js Logic -->
+    <script>
+        // --- 1. UTILITY FUNCTIONS ---
+
+        // Label Wrapping Logic (Mandatory)
+        function wrapLabel(str, maxChars) {
+            if (str.length <= maxChars) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if (currentLine.length + 1 + words[i].length <= maxChars) {
+                    currentLine += ' ' + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // Process array of labels
+        function processLabels(labels) {
+            return labels.map(label => wrapLabel(label, 16));
+        }
+
+        // Tooltip Config (Mandatory)
+        const commonTooltipOptions = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            },
+            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+            titleColor: '#f8fafc',
+            bodyColor: '#cbd5e1',
+            borderColor: '#4f46e5',
+            borderWidth: 1,
+            padding: 10,
+            displayColors: true
+        };
+
+        // Common Chart Defaults
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.scale.grid.color = '#334155';
+        Chart.defaults.responsive = true;
+        Chart.defaults.maintainAspectRatio = false; // Mandatory constraint
+
+        // --- 2. CHART GENERATION ---
+
+        // Chart 1: Retention Curve (Line Chart)
+        const ctxRetention = document.getElementById('retentionChart').getContext('2d');
+        const retentionLabels = processLabels(['Immediate', '1 Day Later', '3 Days Later', '1 Week Later', '2 Weeks Later']);
+        
+        new Chart(ctxRetention, {
+            type: 'line',
+            data: {
+                labels: retentionLabels,
+                datasets: [
+                    {
+                        label: 'Passive AI Consumption (Easy)',
+                        data: [100, 40, 25, 15, 5],
+                        borderColor: '#ef4444', // Red for danger
+                        backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointRadius: 4,
+                        fill: true
+                    },
+                    {
+                        label: 'Active Struggle w/ AI (Desirable Difficulties)',
+                        data: [95, 90, 85, 82, 80],
+                        borderColor: '#a3e635', // Lime for growth
+                        backgroundColor: 'rgba(163, 230, 53, 0.1)',
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointRadius: 4,
+                        fill: true
+                    }
+                ]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: { display: true, text: 'Knowledge Retention (%)' }
+                    }
+                },
+                plugins: {
+                    tooltip: commonTooltipOptions,
+                    legend: {
+                        labels: { color: '#e2e8f0' }
+                    }
+                }
+            }
+        });
+
+        // Chart 2: Skill Radar (Radar Chart)
+        const ctxRadar = document.getElementById('skillRadar').getContext('2d');
+        const skillLabels = processLabels([
+            'Rote Memorization', 
+            'Pattern Recognition', 
+            'Question Formulation', 
+            'Logic Verification', 
+            'Critical Synthesis'
+        ]);
+
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: skillLabels,
+                datasets: [
+                    {
+                        label: 'Old Learner (HDD)',
+                        data: [95, 50, 20, 30, 40],
+                        backgroundColor: 'rgba(148, 163, 184, 0.2)', // Gray
+                        borderColor: '#94a3b8',
+                        pointBackgroundColor: '#94a3b8',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'New Learner (CPU)',
+                        data: [30, 80, 95, 90, 90],
+                        backgroundColor: 'rgba(34, 211, 238, 0.2)', // Cyan
+                        borderColor: '#22d3ee',
+                        pointBackgroundColor: '#22d3ee',
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                scales: {
+                    r: {
+                        angleLines: { color: '#475569' },
+                        grid: { color: '#334155' },
+                        pointLabels: {
+                            color: '#f8fafc',
+                            font: { size: 11, weight: 'bold' }
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 100
+                    }
+                },
+                plugins: {
+                    tooltip: commonTooltipOptions,
+                    legend: { position: 'bottom', labels: { color: '#e2e8f0' } }
+                }
+            }
+        });
+
+        // Chart 3: Bloom's Taxonomy (Horizontal Stacked Bar)
+        const ctxBloom = document.getElementById('bloomChart').getContext('2d');
+        const bloomLabels = processLabels([
+            'Remembering', 'Understanding', 'Applying', 'Analyzing', 'Evaluating', 'Creating'
+        ]);
+
+        new Chart(ctxBloom, {
+            type: 'bar',
+            data: {
+                labels: bloomLabels,
+                datasets: [
+                    {
+                        label: 'AI Automation Zone',
+                        data: [95, 90, 70, 50, 30, 20],
+                        backgroundColor: '#6366f1', // Indigo
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Human Focus Zone',
+                        data: [5, 10, 30, 50, 70, 80],
+                        backgroundColor: '#ec4899', // Pink
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        stacked: true,
+                        title: { display: true, text: 'Effort Allocation (%)' }
+                    },
+                    y: {
+                        stacked: true
+                    }
+                },
+                plugins: {
+                    tooltip: commonTooltipOptions,
+                    legend: { labels: { color: '#e2e8f0' } },
+                    title: {
+                        display: true,
+                        text: 'Shift in Cognitive Labor',
+                        color: '#f8fafc',
+                        font: { size: 16 }
+                    }
+                }
+            }
+        });
+
+        // Chart 4: 2 Sigma (Area/Line Chart for Normal Distribution)
+        const ctxSigma = document.getElementById('sigmaChart').getContext('2d');
+        
+        // Generate Gaussian Data
+        function gaussian(x, mean, sigma) {
+            return (1 / (sigma * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((x - mean) / sigma, 2));
+        }
+        
+        const xValues = [];
+        const yControl = [];
+        const yTutor = [];
+        
+        for (let i = -4; i <= 6; i += 0.2) {
+            xValues.push(i.toFixed(1));
+            yControl.push(gaussian(i, 0, 1) * 100); // Standard Classroom (Mean 0)
+            yTutor.push(gaussian(i, 2, 1) * 100);   // Tutored (Mean +2 Sigma)
+        }
+
+        const sigmaLabels = processLabels(xValues.map(v => v > 5 ? 'Top 1%' : (v < -3 ? 'Bottom 1%' : ''))); // Hide most labels for clean look
+
+        new Chart(ctxSigma, {
+            type: 'line',
+            data: {
+                labels: xValues,
+                datasets: [
+                    {
+                        label: 'Traditional Classroom',
+                        data: yControl,
+                        borderColor: '#94a3b8',
+                        backgroundColor: 'rgba(148, 163, 184, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        pointRadius: 0
+                    },
+                    {
+                        label: 'AI-Tutored Student (+2 Sigma)',
+                        data: yTutor,
+                        borderColor: '#22d3ee', // Cyan
+                        backgroundColor: 'rgba(34, 211, 238, 0.4)',
+                        borderWidth: 3,
+                        fill: true,
+                        pointRadius: 0
+                    }
+                ]
+            },
+            options: {
+                scales: {
+                    x: {
+                        display: false, // Hide x-axis numbers for conceptual clarity
+                        title: { display: true, text: 'Student Performance Percentile' }
+                    },
+                    y: {
+                        display: false,
+                        title: { display: true, text: 'Number of Students' }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        ...commonTooltipOptions,
+                        callbacks: {
+                            title: () => 'Performance Distribution',
+                            label: (context) => context.dataset.label
+                        }
+                    },
+                    annotation: { // Note: Annotation plugin not loaded, using static text in HTML if needed, but keeping chart simple is better
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
